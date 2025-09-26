@@ -29,6 +29,9 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
 	int NombreVies;
 
+	UPROPERTY(EditAnywhere, Category="Particles")
+	class UParticleSystem* Particle;
+
 private:
 	UFUNCTION()
 		void OnOverlap(AActor* MyActor, AActor* OtherActor);

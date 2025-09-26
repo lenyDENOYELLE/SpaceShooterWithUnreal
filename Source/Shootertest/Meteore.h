@@ -3,11 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Actor.h"
+#include "GameFramework/Pawn.h"
 #include "Meteore.generated.h"
 
 UCLASS()
-class SHOOTERTEST_API AMeteore : public AActor
+class SHOOTERTEST_API AMeteore : public APawn
 {
 	GENERATED_BODY()
 	
@@ -30,4 +30,14 @@ private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
 	class UStaticMeshComponent* StaticMesh;
 
+	UPROPERTY(Category = Pawn, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
+	UPawnMovementComponent* MovementComponent;
+
+	UFUNCTION()
+	void OnOverlap(AActor* MyActor, AActor* OtherActor);
+
+	UFUNCTION()
+	void OnEndOverlap(AActor* MyActor, AActor* OtherActor);
+
+	
 };

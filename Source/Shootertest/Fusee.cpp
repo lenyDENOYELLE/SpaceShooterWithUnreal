@@ -5,6 +5,8 @@
 
 #include "Meteore.h"
 #include "Components/BoxComponent.h"
+#include "Particles/ParticleSystem.h"
+#include "Kismet/GameplayStatics.h"
 
 // Sets default values
 AFusee::AFusee()
@@ -39,7 +41,18 @@ void AFusee::OnOverlap(AActor* MyActor, AActor* OtherActor)
 	if (auto Meteore = Cast<AMeteore>(OtherActor))
 	{
 		this->NombreVies -= 1;
-		//TODO: Trouver un moyen de detruire le meteore
+		if (this->NombreVies <= 0)
+		{
+			if (Particle != NULL)
+			{
+				FTransform ParticleT;
+
+				ParticleT.SetLocation(this->GetActorLocation());
+				ParticleT.SetScale3D(FVector(3, 3, 3));
+				UGameplayStatics::SpawnEmitterAtLocation(GetWorld(), Particle, ParticleT, true);
+				
+			}
+		}
 	}
 }
 

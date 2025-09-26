@@ -3,11 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/Actor.h"
+#include "GameFramework/Pawn.h"
 #include "SuperLaser.generated.h"
 
 UCLASS()
-class SHOOTERTEST_API ASuperLaser : public AActor
+class SHOOTERTEST_API ASuperLaser : public APawn
 {
 	GENERATED_BODY()
 	
@@ -28,4 +28,14 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
 	class UStaticMeshComponent* StaticMesh;
+
+	UPROPERTY(Category = Pawn, VisibleAnywhere, BlueprintReadOnly, meta=(AllowPrivateAccess="true"))
+	UPawnMovementComponent* MovementComponent;
+
+private:
+	UFUNCTION()
+	void OnOverlap(AActor* MyActor, AActor* OtherActor);
+
+	UFUNCTION()
+	void OnEndOverlap(AActor* MyActor, AActor* OtherActor);
 };
